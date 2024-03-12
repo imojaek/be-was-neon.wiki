@@ -65,3 +65,10 @@ Content-Type: text/html; charset=UTF-8
 
 유저 레벨 스레드 -> 네이티브 쓰레드 -> 가상 쓰레드
 
+---
+HTML
+
+input 필드에서 ID / Name 차이
+- Name : 우리가 서버로 전송받아 사용하게 될 데이터의 참조명.
+- ID : 프론트에서 사용한다고 함... 
+
