@@ -69,7 +69,7 @@ Content-Type: text/html; charset=UTF-8
 
 ---
 
-자바 스레드 모델
+### 자바 스레드 모델
 
 - 버전별 변경점
 
@@ -78,7 +78,7 @@ Content-Type: text/html; charset=UTF-8
 ---
 HTML
 
-input 필드에서 ID / Name 차이
+### input 필드에서 ID / Name 차이
 - Name : 우리가 서버로 전송받아 사용하게 될 데이터의 참조명.
 - ID : 프론트에서 사용한다고 함... 
 
@@ -89,7 +89,7 @@ input 필드에서 ID / Name 차이
 이런 경우들은 잘~ 처리 할 수 있도록 하자.
 
 ---
-MIME 타입 (Multipurpose Internet Mail Extensions)
+### MIME 타입 (Multipurpose Internet Mail Extensions)
 
 네트워크를 통해 파일을 전송할 때, 이 데이터가 어떤 형식의 파일인지, 혹은 어떤 형식으로 인코딩되어 있는지 등의 정보를 담아 수신자가 파일을 식별하는 데에 사용된다.
 
