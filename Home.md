@@ -1,18 +1,18 @@
-## 공부
+## 공부 - Wiki.md
 
 ### HTTP
 - 시작 (Request, Status Line)
-  - 요청 라인 : 메서드, 리소스의 경로, HTTP 버전. ex) GET /index.html HTTP/1.1
-  - 응답 라인 : HTTP 버전, 상태 코드, 간략한 상태 설명. ex) HTTPS/1.1 200 OK
+    - 요청 라인 : 메서드, 리소스의 경로, HTTP 버전. ex) GET /index.html HTTP/1.1
+    - 응답 라인 : HTTP 버전, 상태 코드, 간략한 상태 설명. ex) HTTPS/1.1 200 OK
 - 헤더
-  - HTTP 전송에 필요한 부가적인 정보를 담는 부분. 정보 하나에 한 줄씩 입력해서 전달한다.
-  - field: value 의 형태로 입력한다. ex) Content-Type: text/html; charset=utf-8
-  - field의 값에는 공백이 허용되지 않지만, value에는 허용된다.
+    - HTTP 전송에 필요한 부가적인 정보를 담는 부분. 정보 하나에 한 줄씩 입력해서 전달한다.
+    - field: value 의 형태로 입력한다. ex) Content-Type: text/html; charset=utf-8
+    - field의 값에는 공백이 허용되지 않지만, value에는 허용된다.
 - 공백
-  - 헤더에는 라인의 제한이 없기 때문에, 헤더와 바디의 구분을 위해 내용이 없는 한 줄을 삽입한다.
+    - 헤더에는 라인의 제한이 없기 때문에, 헤더와 바디의 구분을 위해 내용이 없는 한 줄을 삽입한다.
 - 바디
-  - 실제로 전송되는 데이터가 포함되는 부분.
-  - HTTP 메시지에 바디 부분이 없는 경우도 있다. 언제? 전송될 데이터가 없을 때.
+    - 실제로 전송되는 데이터가 포함되는 부분.
+    - HTTP 메시지에 바디 부분이 없는 경우도 있다. 언제? 전송될 데이터가 없을 때.
 
 ### HTTP 메시지 예시
 - Request
@@ -82,3 +82,47 @@ input 필드에서 ID / Name 차이
 - Name : 우리가 서버로 전송받아 사용하게 될 데이터의 참조명.
 - ID : 프론트에서 사용한다고 함... 
 
+내가 신경써야할 점은 뭐가 있는가.. 하면, input의 ID는 고유하다. 하지만, `name은 중복이 가능`하다. 
+
+선호하는 과일을 순서없이 3개까지 선택할 수 있다고 할 때, 모든 박스의 name 속성은 favfruit 일 수 있다.
+
+이런 경우들은 잘~ 처리 할 수 있도록 하자.
+
+---
+MIME 타입 (Multipurpose Internet Mail Extensions)
+
+네트워크를 통해 파일을 전송할 때, 이 데이터가 어떤 형식의 파일인지, 혹은 어떤 형식으로 인코딩되어 있는지 등의 정보를 담아 수신자가 파일을 식별하는 데에 사용된다.
+
+파일의 경로를 통해 이것을 확인하는 방법?
+- Java 7 의 Files.probeContentType(path) 
+```java
+public static void main(String[] args){
+    try {
+        test(Path.of("test.txt"));
+        test(Path.of("Wiki.md"));
+        test(Path.of("nofile.pdf"));
+    } catch (IOException e) {
+        System.out.println("에러.");
+    }
+}
+public static void test(Path path) throws IOException {
+    System.out.println("파일의 MIME 타입 : " + Files.probeContentType(path));
+    List<String> stringList =  Files.readAllLines(path);
+    System.out.println("파일의 첫 줄 : " + stringList.get(0));
+}
+/* 출력
+파일의 MIME 타입 : text/plain
+파일의 첫 줄 : dd
+파일의 MIME 타입 : null
+파일의 첫 줄 : ## 공부 - Wiki.md
+파일의 MIME 타입 : application/pdf
+에러.
+ */
+
+```
+
+probeContentType, 그리고 시스템의 기본 파일형식 감지기를 확인해서 Content-Type을 찾으면, 그 타입을 반환한다. 
+
+> 알맞은 타입을 못 찾은 경우에는 null을 반환한다고 하는데, null이 반환되는 경우를 찾아보다가 마크다운파일 형식을 찾지 못하는 것을 발견했다.
+
+그리고, 해당 파일이 존재하지 않는 경우에도 타입을 경로의 확장자명을 이용해서 타입을 찾아준다. - 예시 코드의 3번째 경우에서 확인할 수 있다.
